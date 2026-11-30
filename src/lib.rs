@@ -37,7 +37,7 @@ mod tests {
     use crate::model::profile::{Profile, SecondaryAttribute};
     use crate::LodestoneError;
     use rand::prelude::IteratorRandom;
-    use rand::thread_rng;
+    use rand::rng;
     use std::borrow::Borrow;
     use std::time::Duration;
 
@@ -54,7 +54,7 @@ mod tests {
         // Grab random profiles and tests them
         let client = reqwest::Client::new();
         for _ in 0..10 {
-            let user_id = (0..=40004000).choose(&mut thread_rng()).unwrap();
+            let user_id = (0..=40004000).choose(&mut rng()).unwrap();
             println!("Checking {}", user_id);
             if let Err(e) = Profile::get_async(&client, user_id).await {
                 match e {

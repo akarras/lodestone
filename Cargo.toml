@@ -12,14 +12,14 @@ categories = ["api-bindings"]
 license = "MIT"
 
 [dependencies]
-lazy_static = "1.4.0"
+lazy_static = "1.5.1"
 reqwest = {version = "0.12", default-features = false}
 select = "0.6.0"
-thiserror = "1.0.31"
+thiserror = "2.0.21"
 
 [dev-dependencies]
 tokio = {version = "1.38.2", features = ["rt-multi-thread", "macros"]}
-rand = "0.8.6"
+rand = "0.10.1"
 
 [features]
 blocking = ["reqwest/blocking"]
